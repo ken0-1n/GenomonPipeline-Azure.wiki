@@ -25,25 +25,23 @@ sudo sh azuredeploy.sh lustreclient0 10.N.N.N lustreclient 10.N.N. N N kchiba $P
 -templates/master/torque-cluster/"
 ```
 
-先ほど削除した、WORKERの設定部分を実行する。削除した部分を azuredeploy.worker.sh として作成。
-
+4. azuredeploy.shのworkerの部分(先ほど削除した部分)を azuredeploy.worker.sh として作成。
+```
 Usage: $0  ADMIN_USERNAME ADMIN_PASSWORD WORKER_NAME WORKER_IP
 sudo sh azuredeploy.worker.sh kchiba $PW lustreclient1 10.N.N.N
-※Workerの分だけ実行する．
+# 全てのworkerノードで実行する．
+# ここまでがAzure Templeteを使用して実行した設定になります
+```
 
-ここまでがAzure Templeteを使用して実行した設定になります
--------------------------------------
-
-ここからは、自力で設定をしていくことになります。
-４．Torqueの追加設定
+5．Torqueの追加設定（テンプレートで設定されていない部分の設定）
+```
 sudo sh azuredeploy.worker.custom.sh kchiba $PW lustreclient0 lustreclientN
-※Workerの分だけ実行する．
-
-＃全てのwokerノードで実行
 ssh-keyscan -H lustreclient0 > ~/.ssh/known_hosts
 sshpass -p $PW ssh-copy-id lustreclient0
+# 全てのworkerノードで実行する．
+```
 
-5 最大コア数の設定をする。
+6．qsub実行時に投入できる各ノードの最大コア数の設定をする。
 sudo vi /var/spool/torque/server_priv/nodes
 lustreclient0
 lustreclient1 np=16
@@ -52,7 +50,7 @@ lustreclient3 np=16
 ・・・
 lustreclientN np=16
 
-6. 再起動
+7. 再起動
 lustreclient0のpbs_monはkillしておく
 pbs_schedを再起動する。kill + sudo env "PATH=$PATH" pbs_sched
 sudo service pbs_server restart
