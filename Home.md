@@ -71,5 +71,44 @@ qsub -t 1-32 -o /mnt/scratch -e /mnt/scratch qsub_test.sh (edited)
 ここまででlustreとTorqueの設定完了。
 -------------------------------
 
+pbs drmaaのインストール(drmaa本体と、pbs用のライブラリの2点のインストールが必要)
 
+・drmaa本体のインストール
+pipインストール(DRMMAもpipでインストールする。
+sudo yum install epel-release
+sudo yum install python-pip
+sudo pip install pip --upgrade
+DRMAAをインストールする (ローカルユーザでインストールしました）
+pip install --user
+
+・pbs用のライブラリ設定
+wget https://sourceforge.net/projects/pbspro-drmaa/files/pbs-drmaa/1.0/pbs-drmaa-1.0.19.tar.gz
+tar xzvf pbs-drmaa-1.0.19.tar.gz
+./configure --prefix=/home/kchiba/install/pbs-drmaa && make
+設定をする
+mkdir  /mnt/scratch/.drmaa/
+chmod 777 /mnt/scratch/.drmaa/
+export DRMAA_LIBRARY_PATH=/home/kchiba/install/pbs-drmaa-1.0.19/pbs_drmaa/.libs/libdrmaa.so
+export PBS_DRMAA_CONF=/home/kchiba/install/pbs-drmaa-1.0.19/pbs_drmaa/pbs_drmaa.conf.example
+
+pbs_drmaa.confの内容
+#wait_thread: 1,
+pbs_home: "/var/spool/torque",
+#pool_delay: 5,
+user_state_dir: "/mnt/scratch/.drmaa"
+
+・queueの設定、デフォルトqueueだとwall timeが1時間なので、新しいqueueをつくった方が良い。
+$ sudo /usr/local/bin/qmgr
+[sudo] password for kchiba:
+Max open servers: 9
+Qmgr: create queue genomonq
+Qmgr: set queue genomonq queue_type = Execution
+Qmgr: set queue genomonq enabled = True
+Qmgr: set queue genomonq started = True
+Qmgr: set queue genomonq resources_max.ncpus = 16
+Qmgr: set server default_queue = genomonq
+Qmgr: set queue genomonq resources_default.walltime = 172800
+
+・テストスクリプトを実行してみる。
+python drmaa_test.py (edited)
 
