@@ -8,16 +8,17 @@ https://github.com/Azure/azure-quickstart-templates/tree/master/intel-lustre-cli
 ※注意点：luster MSGのアドレスを間違えないように記入すること！  
 
 3. Torque クラスターのテンプレートに含まれているshellを使用して、Torqueをインストールする  
+```
 $ mkdir install  
 $ cd install  
 $ wget https://github.com/Azure/azure-quickstart-templates/archive/master.zip  
 $unzip master.zip  
 $cd azure-quickstart-templates-master/torque-cluster/  
-$vi azuredeploy.sh  #中身を書き換える
- WORKERの設定をしている部分を削除する。
- WORKERの設定をしている箇所は別のシェルを実行する。
- pbs_momはTorqueマスターノードには必要ないため、その部分を削除する。
-
+$vi azuredeploy.sh  # 中身を書き換える
+ # WORKERの設定をしている部分を削除する。
+ # WORKERの設定をしている箇所は別のシェルを実行する。
+ # pbs_momはTorqueマスターノードには必要ないため、その部分を削除する。
+```
 azuredeploy.sh のUsage
 ```
 Usage: $0 MASTER_NAME MASTER_IP WORKER_NAME WORKER_IP_BASE WORKER_IP_START NUM_OF_VM ADMIN_USERNAME ADMIN_PASSWORD TEMPLATE_BASE
