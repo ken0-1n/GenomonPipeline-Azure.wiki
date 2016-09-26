@@ -1,22 +1,23 @@
-GenomonPipelineをAzureで動かす
+## GenomonPipelineをAzureで動かす
 
-1. テンプレートを使用して、lusterサーバを作成する
+1. テンプレートを使用して、lusterサーバを作成する  
 https://azure.microsoft.com/en-us/marketplace/partners/intel/lustre-cloud-edition-evaleval-lustre-2-7/
 
-2. テンプレートを使用して、luster clientを作成する
-https://github.com/Azure/azure-quickstart-templates/tree/master/intel-lustre-clients-on-centos
-※注意点：luster MSGのアドレスを間違えないように記入すること！
+2. テンプレートを使用して、luster clientを作成する  
+https://github.com/Azure/azure-quickstart-templates/tree/master/intel-lustre-clients-on-centos  
+※注意点：luster MSGのアドレスを間違えないように記入すること！  
 
-3. Torque クラスターのテンプレートに含まれているshellを使用して、Torqueをインストールする
-$ mkdir install
-$ cd install
-$ wget https://github.com/Azure/azure-quickstart-templates/archive/master.zip
-$unzip master.zip
-$cd azure-quickstart-templates-master/torque-cluster/
+3. Torque クラスターのテンプレートに含まれているshellを使用して、Torqueをインストールする  
+$ mkdir install  
+$ cd install  
+$ wget https://github.com/Azure/azure-quickstart-templates/archive/master.zip  
+$unzip master.zip  
+$cd azure-quickstart-templates-master/torque-cluster/  
 
 $vi azuredeploy.sh  #中身を書き換える
-WORKERの設定をしている部分を削除する。WORKERの設定をしている箇所は別のシェルを実行する。
-start pbs_momの部分を削除する。pbs_momはTorqueマスターノードには必要ないため。
+* WORKERの設定をしている部分を削除する。
+* WORKERの設定をしている箇所は別のシェルを実行する。
+* pbs_momはTorqueマスターノードには必要ないため、その部分を削除する。。
 
 Usage: $0 MASTER_NAME MASTER_IP WORKER_NAME WORKER_IP_BASE WORKER_IP_START NUM_OF_VM ADMIN_USERNAME ADMIN_PASSWORD TEMPLATE_BASE
 sudo sh azuredeploy.sh lustreclient0 10.N.N.N lustreclient 10.N.N. N N kchiba $PW "https://raw.githubusercontent.com/Azure/azure-quickstart
@@ -112,3 +113,89 @@ Qmgr: set queue genomonq resources_default.walltime = 172800
 ・テストスクリプトを実行してみる。
 python drmaa_test.py (edited)
 
+GenomonRNA設定
+
+・Genomon2のインストール
+scp -r kchiba@genomon-client.japaneast.cloudapp.azure.com:/home/kchiba/tools/GenomonPipeline-2.3.0 .
+python setup.py install --user
+・ruffusのインストール
+scp -r kchiba@genomon-client.japaneast.cloudapp.azure.com:/home/kchiba/tools/ruffus-2.6.3 .
+python setup.py install --user
+・pysamのインストール
+sudo yum install python-devel
+export PYTHONPATH=/mnt/scratch/genomon/python2.7/lib/python:/mnt/scratch/genomon/python2.7/lib64/python
+python setup.py install --home=/mnt/scratch/genomon/python2.7
+
+・データベースの移動
+scp -r kchiba@genomon-client.japaneast.cloudapp.azure.com:/mnt/scratch/genomon/database /mnt/scratch/genomon
+・ツールの移動 
+scp -r kchiba@genomon-client.japaneast.cloudapp.azure.com:/mnt/scratch/genomon/tools /mnt/scratch/genomon
+・入力データの移動
+scp -r kchiba@genomon-client.japaneast.cloudapp.azure.com:/mnt/scratch/genomon/input_data /mnt/scratch/genomon
+
+・fusionfusionのインストール
+mkdir /mnt/scratch/genomon/python2.7
+python setup.py install --home=/mnt/scratch/genomon/python2.7
+
+テスト実行
+./genomon_pipeline rna csv/mcf7_test.csv /mnt/scratch/genomon/output_data/mcf7_test rna_genomon_share2.cfg
+
+*STARのスレッド数が異なると、結果が微妙にことなるので注意です
+
+-------------------------
+GenomonDNA設定
+
+scipy.specialのインストール
+pip install numpy --prefix=/mnt/scratch/genomon/python2.7
+pip install scipy --prefix=/mnt/scratch/genomon/python2.7
+pip install pytz --prefix=/mnt/scratch/genomon/python2.7
+pip install python-dateutil --prefix=/mnt/scratch/genomon/python2.7
+pip install pandas --prefix=/mnt/scratch/genomon/python2.7
+
+・mutation call やSVのインストール
+cd GenomonFisher-0.1.1/
+python setup.py install --home=/mnt/scratch/genomon/python2.7
+cd EBFilter-0.1.2/
+python setup.py install --home=/mnt/scratch/genomon/python2.7
+cd ../GenomonMutationAnnotator-0.1.0/
+python setup.py install --home=/mnt/scratch/genomon/python2.7
+cd GenomonMutationFilter-0.1.0/
+python setup.py install --home=/mnt/scratch/genomon/python2.7
+cd GenomonPostAnalysis-1.1.0/
+python setup.py install --home=/mnt/scratch/genomon/python2.7
+cd GenomonSV-0.4.1/
+python setup.py install --home=/mnt/scratch/genomon/python2.7
+cd mutation_util-0.3.0/
+python setup.py install --home=/mnt/scratch/genomon/python2.7
+cd sv_utils-0.4.0beta2
+python setup.py install --home=/mnt/scratch/genomon/python2.7
+cd PyVCF-0.6.8
+python setup.py install --home=/mnt/scratch/genomon/python2.7
+
+bashrcをtorque clientに渡す
+scp /home/kchiba/.bashrc kchiba@lustreclient1:/home/kchiba 
+scp /home/kchiba/.bashrc kchiba@lustreclient2:/home/kchiba
+scp /home/kchiba/.bashrc kchiba@lustreclient3:/home/kchiba
+
+QCの為のインストール
+sudo yum install cpan
+sudo yum install perl-Time-HiRes
+sudo cpan install Try::Tiny
+sudo cpan install autodie
+sudo cpan install IPC::System::Simple
+sudo cpan YAML
+sudo cpan install Module::Build
+sudo cpan install /Const::FAST/
+sudo cpan install Env
+sudo cpan install File::Which
+sudo yum install git
+sudo yum install ncurses-devel
+sudo yum install gd-devel
+sudo cpan LWP::UserAgent
+sudo cpan install Bio::Perl
+/mnt/scratch/genomon/tools/Bio-DB-HTS-2.4
+sudo perl INSTALL.pl
+sudo cpan install JSON
+
+実行時にはhtsllibのインストールが必要
+export LD_LIBRARY_PATH=/mnt/scratch/genomon/tools/htslib-1.3 (edited)
