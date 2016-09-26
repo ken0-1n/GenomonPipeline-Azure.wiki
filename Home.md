@@ -15,9 +15,9 @@ $ wget https://github.com/Azure/azure-quickstart-templates/archive/master.zip
 $unzip master.zip  
 $cd azure-quickstart-templates-master/torque-cluster/  
 $vi azuredeploy.sh  # 中身を書き換える
- # WORKERの設定をしている部分を削除する。
- # WORKERの設定をしている箇所は別のシェルを実行する。
- # pbs_momはTorqueマスターノードには必要ないため、その部分を削除する。
+ # WORKERの設定をしている部分を削除する.
+ # WORKERの設定をしている箇所は別のシェルを実行する.
+ # pbs_momはTorqueマスターノードには必要ないため、その部分を削除する.
 ```
 azuredeploy.sh のUsage
 ```
@@ -26,7 +26,7 @@ sudo sh azuredeploy.sh lustreclient0 10.N.N.N lustreclient 10.N.N. N N kchiba $P
 -templates/master/torque-cluster/"
 ```
 
-4．azuredeploy.shのworkerの部分(先ほど削除した部分)を azuredeploy.worker.sh として作成。
+4．azuredeploy.shのworkerの部分(先ほど削除した部分)を azuredeploy.worker.sh として作成.
 ```
 Usage: $0  ADMIN_USERNAME ADMIN_PASSWORD WORKER_NAME WORKER_IP
 sudo sh azuredeploy.worker.sh kchiba $PW lustreclient1 10.N.N.N
@@ -55,30 +55,30 @@ lustreclientN np=16
 
 7. Torqueの再起動
 lustreclient0のpbs_monはkillしておく
-pbs_schedを再起動する。kill + sudo env "PATH=$PATH" pbs_sched
+pbs_schedを再起動する.kill + sudo env "PATH=$PATH" pbs_sched
 sudo service pbs_server restart
 sudo env "PATH=$PATH" pbs_sched
 
-7．マウントポイントの権限がないので変更する。
+7．マウントポイントの権限がないので変更する.
 sudo 777 /mnt/scratch
 
 8. コネクション数が足りなくなる
 /etc/ssh/sshd_config
-このなかの「MaxStartups」を設定しておくのがよいらしい。
-見たら、コメントアウトされてたので、「＃」マークを削除。
+このなかの「MaxStartups」を設定しておくのがよいらしい.
+見たら、コメントアウトされてたので、「＃」マークを削除.
 リスタート
 sudo service sshd restart
 
-9．テストシェルでqsubする。
+9．テストシェルでqsubする.
 qsub -t 1-32 -o /mnt/scratch -e /mnt/scratch qsub_test.sh (edited)
 
-ここまででlustreとTorqueの設定完了。
+ここまででlustreとTorqueの設定完了.
 -------------------------------
 
 pbs drmaaのインストール(drmaa本体と、pbs用のライブラリの2点のインストールが必要)
 
 ・drmaa本体のインストール
-pipインストール(DRMMAもpipでインストールする。
+pipインストール(DRMMAもpipでインストールする.
 sudo yum install epel-release
 sudo yum install python-pip
 sudo pip install pip --upgrade
@@ -101,7 +101,7 @@ pbs_home: "/var/spool/torque",
 #pool_delay: 5,
 user_state_dir: "/mnt/scratch/.drmaa"
 
-・queueの設定、デフォルトqueueだとwall timeが1時間なので、新しいqueueをつくった方が良い。
+・queueの設定、デフォルトqueueだとwall timeが1時間なので、新しいqueueをつくった方が良い.
 $ sudo /usr/local/bin/qmgr
 [sudo] password for kchiba:
 Max open servers: 9
@@ -113,7 +113,7 @@ Qmgr: set queue genomonq resources_max.ncpus = 16
 Qmgr: set server default_queue = genomonq
 Qmgr: set queue genomonq resources_default.walltime = 172800
 
-・テストスクリプトを実行してみる。
+・テストスクリプトを実行してみる.
 python drmaa_test.py (edited)
 
 GenomonRNA設定
