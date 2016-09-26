@@ -25,7 +25,7 @@ sudo sh azuredeploy.sh lustreclient0 10.N.N.N lustreclient 10.N.N. N N kchiba $P
 -templates/master/torque-cluster/"
 ```
 
-4. azuredeploy.shのworkerの部分(先ほど削除した部分)を azuredeploy.worker.sh として作成。
+4．azuredeploy.shのworkerの部分(先ほど削除した部分)を azuredeploy.worker.sh として作成。
 ```
 Usage: $0  ADMIN_USERNAME ADMIN_PASSWORD WORKER_NAME WORKER_IP
 sudo sh azuredeploy.worker.sh kchiba $PW lustreclient1 10.N.N.N
