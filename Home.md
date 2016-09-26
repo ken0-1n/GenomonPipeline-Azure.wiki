@@ -18,6 +18,7 @@ $vi azuredeploy.sh  #中身を書き換える
  WORKERの設定をしている箇所は別のシェルを実行する。
  pbs_momはTorqueマスターノードには必要ないため、その部分を削除する。
 
+azuredeploy.sh のUsage
 ```
 Usage: $0 MASTER_NAME MASTER_IP WORKER_NAME WORKER_IP_BASE WORKER_IP_START NUM_OF_VM ADMIN_USERNAME ADMIN_PASSWORD TEMPLATE_BASE
 sudo sh azuredeploy.sh lustreclient0 10.N.N.N lustreclient 10.N.N. N N kchiba $PW "https://raw.githubusercontent.com/Azure/azure-quickstart
