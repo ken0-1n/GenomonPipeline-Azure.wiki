@@ -42,13 +42,15 @@ sshpass -p $PW ssh-copy-id lustreclient0
 ```
 
 6．qsub実行時に投入できる各ノードの最大コア数の設定をする  
-sudo vi /var/spool/torque/server_priv/nodes  
+'''
+$sudo vi /var/spool/torque/server_priv/nodes  
 lustreclient0  
 lustreclient1 np=16  
 lustreclient2 np=16  
 lustreclient3 np=16  
 ・・・  
 lustreclientN np=16  
+'''
 
 7. Torqueの再起動
 lustreclient0のpbs_monはkillしておく
