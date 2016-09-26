@@ -13,7 +13,6 @@ $ cd install
 $ wget https://github.com/Azure/azure-quickstart-templates/archive/master.zip  
 $unzip master.zip  
 $cd azure-quickstart-templates-master/torque-cluster/  
-
 $vi azuredeploy.sh  #中身を書き換える
 * WORKERの設定をしている部分を削除する。
 * WORKERの設定をしている箇所は別のシェルを実行する。
