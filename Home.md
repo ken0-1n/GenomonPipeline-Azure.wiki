@@ -197,7 +197,7 @@ $ cd PyVCF-0.6.8
 $ python setup.py install --home=/mnt/scratch/genomon/python2.7
 
 # .bashrcをtorque clientに渡す
-scp /home/kchiba/.bashrc kchiba@lustreclient1:/home/kchiba 
+$ scp /home/kchiba/.bashrc kchiba@lustreclient1:/home/kchiba 
 # 全てのworkerノードに実行する．
 ```
 
