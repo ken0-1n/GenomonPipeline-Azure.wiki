@@ -129,66 +129,76 @@ $ python drmaa_test.py
 
 ###GenomonRNA設定
 
-・Genomon2のインストール
-scp -r kchiba@genomon-client.japaneast.cloudapp.azure.com:/home/kchiba/tools/GenomonPipeline-2.3.0 .
-python setup.py install --user
-・ruffusのインストール
-scp -r kchiba@genomon-client.japaneast.cloudapp.azure.com:/home/kchiba/tools/ruffus-2.6.3 .
-python setup.py install --user
-・pysamのインストール
-sudo yum install python-devel
-export PYTHONPATH=/mnt/scratch/genomon/python2.7/lib/python:/mnt/scratch/genomon/python2.7/lib64/python
-python setup.py install --home=/mnt/scratch/genomon/python2.7
+15．Genomon2のインストール
+```
+$ cd GenomonPipeline-2.3.0
+$ python setup.py install --user
+```
 
-・データベースの移動
-scp -r kchiba@genomon-client.japaneast.cloudapp.azure.com:/mnt/scratch/genomon/database /mnt/scratch/genomon
-・ツールの移動 
-scp -r kchiba@genomon-client.japaneast.cloudapp.azure.com:/mnt/scratch/genomon/tools /mnt/scratch/genomon
-・入力データの移動
-scp -r kchiba@genomon-client.japaneast.cloudapp.azure.com:/mnt/scratch/genomon/input_data /mnt/scratch/genomon
+16．ruffusのインストール
+```
+$ scp -r kchiba@genomon-client.japaneast.cloudapp.azure.com:/home/kchiba/tools/ruffus-2.6.3 .
+$ python setup.py install --user
+```
 
-・fusionfusionのインストール
-mkdir /mnt/scratch/genomon/python2.7
-python setup.py install --home=/mnt/scratch/genomon/python2.7
+17. pysamのインストール
+```
+$ sudo yum install python-devel
+$ export PYTHONPATH=/mnt/scratch/genomon/python2.7/lib/python:/mnt/scratch/genomon/python2.7/lib64/python
+$ python setup.py install --home=/mnt/scratch/genomon/python2.7
+```
 
-テスト実行
-./genomon_pipeline rna csv/mcf7_test.csv /mnt/scratch/genomon/output_data/mcf7_test rna_genomon_share2.cfg
+18. Genomonに必要なツールとデータベースのインストール
+Genomonのドキュメントのインストールを参考にしてください   
+http://genomon.readthedocs.io/ja/latest/
 
-*STARのスレッド数が異なると、結果が微妙にことなるので注意です
+19. fusionfusionのインストール
+```
+$ mkdir /mnt/scratch/genomon/python2.7
+$ python setup.py install --home=/mnt/scratch/genomon/python2.7
+```
+
+20. テスト実行
+# rna_genomon_share.cfgに記載されているファイルパスを適切なものに変更してください．
+```
+$ genomon_pipeline rna ${サンプル設定ファイル} ${出力ディレクトリ} rna_genomon_share.cfg
+```
 
 ###GenomonDNA設定
 
-scipy.specialのインストール
-pip install numpy --prefix=/mnt/scratch/genomon/python2.7
-pip install scipy --prefix=/mnt/scratch/genomon/python2.7
-pip install pytz --prefix=/mnt/scratch/genomon/python2.7
-pip install python-dateutil --prefix=/mnt/scratch/genomon/python2.7
-pip install pandas --prefix=/mnt/scratch/genomon/python2.7
+21. scipy.specialのインストール
+```
+$ pip install numpy --prefix=/mnt/scratch/genomon/python2.7
+$ pip install scipy --prefix=/mnt/scratch/genomon/python2.7
+$ pip install pytz --prefix=/mnt/scratch/genomon/python2.7
+$ pip install python-dateutil --prefix=/mnt/scratch/genomon/python2.7
+$ pip install pandas --prefix=/mnt/scratch/genomon/python2.7
+```
+22. mutation call やSVのインストール
+```
+$ cd GenomonFisher-0.1.1/
+$ python setup.py install --home=/mnt/scratch/genomon/python2.7
+$ cd EBFilter-0.1.2/
+$ python setup.py install --home=/mnt/scratch/genomon/python2.7
+$ cd ../GenomonMutationAnnotator-0.1.0/
+$ python setup.py install --home=/mnt/scratch/genomon/python2.7
+$ cd GenomonMutationFilter-0.1.0/
+$ python setup.py install --home=/mnt/scratch/genomon/python2.7
+$ cd GenomonPostAnalysis-1.1.0/
+$ python setup.py install --home=/mnt/scratch/genomon/python2.7
+$ cd GenomonSV-0.4.1/
+$ python setup.py install --home=/mnt/scratch/genomon/python2.7
+$ cd mutation_util-0.3.0/
+$ python setup.py install --home=/mnt/scratch/genomon/python2.7
+$ cd sv_utils-0.4.0beta2
+$ python setup.py install --home=/mnt/scratch/genomon/python2.7
+$ cd PyVCF-0.6.8
+$ python setup.py install --home=/mnt/scratch/genomon/python2.7
 
-・mutation call やSVのインストール
-cd GenomonFisher-0.1.1/
-python setup.py install --home=/mnt/scratch/genomon/python2.7
-cd EBFilter-0.1.2/
-python setup.py install --home=/mnt/scratch/genomon/python2.7
-cd ../GenomonMutationAnnotator-0.1.0/
-python setup.py install --home=/mnt/scratch/genomon/python2.7
-cd GenomonMutationFilter-0.1.0/
-python setup.py install --home=/mnt/scratch/genomon/python2.7
-cd GenomonPostAnalysis-1.1.0/
-python setup.py install --home=/mnt/scratch/genomon/python2.7
-cd GenomonSV-0.4.1/
-python setup.py install --home=/mnt/scratch/genomon/python2.7
-cd mutation_util-0.3.0/
-python setup.py install --home=/mnt/scratch/genomon/python2.7
-cd sv_utils-0.4.0beta2
-python setup.py install --home=/mnt/scratch/genomon/python2.7
-cd PyVCF-0.6.8
-python setup.py install --home=/mnt/scratch/genomon/python2.7
-
-bashrcをtorque clientに渡す
+# .bashrcをtorque clientに渡す
 scp /home/kchiba/.bashrc kchiba@lustreclient1:/home/kchiba 
-scp /home/kchiba/.bashrc kchiba@lustreclient2:/home/kchiba
-scp /home/kchiba/.bashrc kchiba@lustreclient3:/home/kchiba
+# 全てのworkerノードに実行する．
+```
 
 QCの為のインストール
 sudo yum install cpan
