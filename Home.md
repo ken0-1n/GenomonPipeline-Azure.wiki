@@ -158,8 +158,8 @@ $ mkdir /mnt/scratch/genomon/python2.7
 $ python setup.py install --home=/mnt/scratch/genomon/python2.7
 ```
 
-20．テスト実行
-# rna_genomon_share.cfgに記載されているファイルパスを適切なものに変更してください．
+20．テスト実行    
+rna_genomon_share.cfgに記載されているファイルパスを適切なものに変更してください．
 ```
 $ genomon_pipeline rna ${サンプル設定ファイル} ${出力ディレクトリ} rna_genomon_share.cfg
 ```
