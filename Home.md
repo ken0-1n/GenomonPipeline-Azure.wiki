@@ -12,7 +12,7 @@ https://github.com/Azure/azure-quickstart-templates/tree/master/intel-lustre-cli
 # azure-quickstart-templates-master/torque-clusterに移動し
 # azuredeploy.shを実行します
 Usage: $0 MASTER_NAME MASTER_IP WORKER_NAME WORKER_IP_BASE WORKER_IP_START NUM_OF_VM ADMIN_USERNAME ADMIN_PASSWORD TEMPLATE_BASE
-sudo sh azuredeploy.sh lustreclient0 10.N.N.N lustreclient 10.N.N. N N kchiba $PW "https://raw.githubusercontent.com/Azure/azure-quickstart
+$ sudo sh azuredeploy.sh lustreclient0 10.N.N.N lustreclient 10.N.N. N N kchiba $PW "https://raw.githubusercontent.com/Azure/azure-quickstart
 -templates/master/torque-cluster/"
 
 # このURLのテンプレートに含まれているshellを一部変更して使用しています．
@@ -22,16 +22,16 @@ sudo sh azuredeploy.sh lustreclient0 10.N.N.N lustreclient 10.N.N. N N kchiba $P
 4．azuredeploy.worker.shを実行しWorkerノードにTorqueをインストールします
 ```
 Usage: $0  ADMIN_USERNAME ADMIN_PASSWORD WORKER_NAME WORKER_IP
-sudo sh azuredeploy.worker.sh kchiba $PW lustreclient1 10.N.N.N
+$ sudo sh azuredeploy.worker.sh kchiba $PW lustreclient1 10.N.N.N
 # 全てのworkerノードで実行する．
 # ここまでがAzure Templeteを使用して実行した設定になります
 ```
 
 5．azuredeploy.worker.custom.shを実行しWorkerノードにTorqueを実行するための設定をします．ネットワークの設定もします．
 ```
-sudo sh azuredeploy.worker.custom.sh kchiba $PW lustreclient0 lustreclientN
-ssh-keyscan -H lustreclient0 > ~/.ssh/known_hosts
-sshpass -p $PW ssh-copy-id lustreclient0
+$ sudo sh azuredeploy.worker.custom.sh kchiba $PW lustreclient0 lustreclientN
+$ ssh-keyscan -H lustreclient0 > ~/.ssh/known_hosts
+$ sshpass -p $PW ssh-copy-id lustreclient0
 # 全てのworkerノードで実行する．
 ```
 
@@ -51,53 +51,53 @@ lustreclientN np=16
 lustreclient0のpbs_monは使用しないのでkillしておきましょう．
 ```
 # pbs_serverの再起動
-sudo service pbs_server restart
+$ sudo service pbs_server restart
 # pbs_schedを再起動する.
-kill $pid
-sudo env "PATH=$PATH" pbs_sched
+$ kill $pid
+$ sudo env "PATH=$PATH" pbs_sched
 ```
 
 8．マウントポイントの権限がないので変更します.
 ```
-sudo 777 /mnt/scratch
+$ sudo 777 /mnt/scratch
 ```
 
 9．コネクション数が足りなくなる場合は増やしておきましょう．
 ```
-vi /etc/ssh/sshd_config
+$ vi /etc/ssh/sshd_config
 # このなかの「MaxStartups」を設定しておくのがよいらしい.
 # 見たら、コメントアウトされてたので、「＃」マークを削除.
 # リスタート
-sudo service sshd restart
+$ sudo service sshd restart
 ```
 10．テストシェルでqsubする.    
 全てのサーバが動いているかチェックします、array jobの数を調整して実行しましょう。
 ```
 # 例8コアｘ4ノード=32並列で実行してます．
-qsub -t 1-32 -o /mnt/scratch -e /mnt/scratch qsub_test.sh (edited)
+$ qsub -t 1-32 -o /mnt/scratch -e /mnt/scratch qsub_test.sh (edited)
 ```
 
 11．drmaa本体のインストール
 ```
 # pipインストール(DRMMAもpipでインストールする.
-sudo yum install epel-release
-sudo yum install python-pip
-sudo pip install pip --upgrade
+$ sudo yum install epel-release
+$ sudo yum install python-pip
+$ sudo pip install pip --upgrade
 # DRMAAをインストールする (ローカルユーザでインストールしました）
-pip install --user
+$ pip install --user
 ```
 
 12．pbs用のライブラリ設定
 ```
 wget https://sourceforge.net/projects/pbspro-drmaa/files/pbs-drmaa/1.0/pbs-drmaa-1.0.19.tar.gz
-tar xzvf pbs-drmaa-1.0.19.tar.gz
-./configure --prefix=/home/kchiba/install/pbs-drmaa && make
+$ tar xzvf pbs-drmaa-1.0.19.tar.gz
+$ ./configure --prefix=/home/kchiba/install/pbs-drmaa && make
 # 設定をする
-mkdir  /mnt/scratch/.drmaa/
-chmod 777 /mnt/scratch/.drmaa/
+$ mkdir  /mnt/scratch/.drmaa/
+$ chmod 777 /mnt/scratch/.drmaa/
 # .bashrcに記載する
-export DRMAA_LIBRARY_PATH=/home/kchiba/install/pbs-drmaa-1.0.19/pbs_drmaa/.libs/libdrmaa.so
-export PBS_DRMAA_CONF=/home/kchiba/install/pbs-drmaa-1.0.19/pbs_drmaa/pbs_drmaa.conf.example
+$ export DRMAA_LIBRARY_PATH=/home/kchiba/install/pbs-drmaa-1.0.19/pbs_drmaa/.libs/libdrmaa.so
+$ export PBS_DRMAA_CONF=/home/kchiba/install/pbs-drmaa-1.0.19/pbs_drmaa/pbs_drmaa.conf.example
  
 # pbs_drmaa.confの内容を変更する
 #wait_thread: 1,
@@ -203,26 +203,26 @@ scp /home/kchiba/.bashrc kchiba@lustreclient1:/home/kchiba
 
 QCの為のインストール
 ```
-$sudo yum install cpan
-$sudo yum install perl-Time-HiRes
-$sudo cpan install Try::Tiny
-$sudo cpan install autodie
-$sudo cpan install IPC::System::Simple
-$sudo cpan YAML
-$sudo cpan install Module::Build
-$sudo cpan install /Const::FAST/
-$sudo cpan install Env
-$sudo cpan install File::Which
-$sudo yum install git
-$sudo yum install ncurses-devel
-$sudo yum install gd-devel
-$sudo cpan LWP::UserAgent
-$sudo cpan install Bio::Perl
-$cd /mnt/scratch/genomon/tools/Bio-DB-HTS-2.4
-$sudo perl INSTALL.pl
-$sudo cpan install JSON
+$ sudo yum install cpan
+$ sudo yum install perl-Time-HiRes
+$ sudo cpan install Try::Tiny
+$ sudo cpan install autodie
+$ sudo cpan install IPC::System::Simple
+$ sudo cpan YAML
+$ sudo cpan install Module::Build
+$ sudo cpan install /Const::FAST/
+$ sudo cpan install Env
+$ sudo cpan install File::Which
+$ sudo yum install git
+$ sudo yum install ncurses-devel
+$ sudo yum install gd-devel
+$ sudo cpan LWP::UserAgent
+$ sudo cpan install Bio::Perl
+$ cd /mnt/scratch/genomon/tools/Bio-DB-HTS-2.4
+$ sudo perl INSTALL.pl
+$ sudo cpan install JSON
 ```
 実行時にはhtsllibのインストールが必要
 ```
-$export LD_LIBRARY_PATH=/mnt/scratch/genomon/tools/htslib-1.3 (edited)
+$export LD_LIBRARY_PATH=/mnt/scratch/genomon/tools/htslib-1.3
 ```
