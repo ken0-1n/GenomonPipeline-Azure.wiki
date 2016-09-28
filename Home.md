@@ -77,8 +77,6 @@ sudo service sshd restart
 qsub -t 1-32 -o /mnt/scratch -e /mnt/scratch qsub_test.sh (edited)
 ```
 
-## ここまででlustreとTorqueの設定完了.
-
 11．drmaa本体のインストール
 ```
 # pipインストール(DRMMAもpipでインストールする.
@@ -129,7 +127,7 @@ $ cd test
 $ python drmaa_test.py
 ```
 
-## ここからGenomonRNA設定
+# ここからGenomonRNA設定
 
 ・Genomon2のインストール
 scp -r kchiba@genomon-client.japaneast.cloudapp.azure.com:/home/kchiba/tools/GenomonPipeline-2.3.0 .
