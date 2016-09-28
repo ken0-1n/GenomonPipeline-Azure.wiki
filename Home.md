@@ -141,24 +141,24 @@ $ scp -r kchiba@genomon-client.japaneast.cloudapp.azure.com:/home/kchiba/tools/r
 $ python setup.py install --user
 ```
 
-17. pysamのインストール
+17．pysamのインストール
 ```
 $ sudo yum install python-devel
 $ export PYTHONPATH=/mnt/scratch/genomon/python2.7/lib/python:/mnt/scratch/genomon/python2.7/lib64/python
 $ python setup.py install --home=/mnt/scratch/genomon/python2.7
 ```
 
-18. Genomonに必要なツールとデータベースのインストール
+18．Genomonに必要なツールとデータベースのインストール
 Genomonのドキュメントのインストールを参考にしてください   
 http://genomon.readthedocs.io/ja/latest/
 
-19. fusionfusionのインストール
+19．fusionfusionのインストール
 ```
 $ mkdir /mnt/scratch/genomon/python2.7
 $ python setup.py install --home=/mnt/scratch/genomon/python2.7
 ```
 
-20. テスト実行
+20．テスト実行
 # rna_genomon_share.cfgに記載されているファイルパスを適切なものに変更してください．
 ```
 $ genomon_pipeline rna ${サンプル設定ファイル} ${出力ディレクトリ} rna_genomon_share.cfg
@@ -166,7 +166,7 @@ $ genomon_pipeline rna ${サンプル設定ファイル} ${出力ディレクト
 
 ###GenomonDNA設定
 
-21. scipy.specialのインストール
+21．scipy.specialのインストール
 ```
 $ pip install numpy --prefix=/mnt/scratch/genomon/python2.7
 $ pip install scipy --prefix=/mnt/scratch/genomon/python2.7
@@ -174,7 +174,8 @@ $ pip install pytz --prefix=/mnt/scratch/genomon/python2.7
 $ pip install python-dateutil --prefix=/mnt/scratch/genomon/python2.7
 $ pip install pandas --prefix=/mnt/scratch/genomon/python2.7
 ```
-22. mutation call やSVのインストール
+
+22．mutation call やSVのインストール
 ```
 $ cd GenomonFisher-0.1.1/
 $ python setup.py install --home=/mnt/scratch/genomon/python2.7
