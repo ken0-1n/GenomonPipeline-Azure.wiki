@@ -1,24 +1,24 @@
 ## GenomonPipelineをAzureで動かす
 
-1. テンプレートを使用して、lusterサーバを作成する  
+1. テンプレートを使用して、lusterサーバを作成します  
 https://azure.microsoft.com/en-us/marketplace/partners/intel/lustre-cloud-edition-evaleval-lustre-2-7/
 
-2. テンプレートを使用して、luster clientを作成する  
+2. テンプレートを使用して、luster clientを作成します  
 https://github.com/Azure/azure-quickstart-templates/tree/master/intel-lustre-clients-on-centos  
-※注意点：luster MSGのアドレスを間違えないように記入すること！  
+※注意点：deploy時にluster MSGのアドレスを間違えないように入力すること！プライベートネットワークのアドレスになります。
 
-3. Torque クラスターのテンプレートに含まれているshellを使用して、Torqueをインストールする   
+3. azuredeploy.shを実行しTorqueをインストールします
 ```
-# azure-quickstart-templates-master/torque-cluster/azuredeploy.sh のUsage
+# azure-quickstart-templates-master/torque-cluster/azuredeploy.shを実行します
 Usage: $0 MASTER_NAME MASTER_IP WORKER_NAME WORKER_IP_BASE WORKER_IP_START NUM_OF_VM ADMIN_USERNAME ADMIN_PASSWORD TEMPLATE_BASE
 sudo sh azuredeploy.sh lustreclient0 10.N.N.N lustreclient 10.N.N. N N kchiba $PW "https://raw.githubusercontent.com/Azure/azure-quickstart
 -templates/master/torque-cluster/"
 
-# このURLのテンプレートに含まれているshellを使用しています．
+# このURLのテンプレートに含まれているshellを一部変更して使用しています．
 # https://github.com/Azure/azure-quickstart-templates/archive/master.zip
 ```
 
-4．azuredeploy.shのworkerの部分(先ほど削除した部分)を azuredeploy.worker.sh として作成.
+4．azuredeploy.worker.shを実行しWorkerノードにTorqueをインストールします
 ```
 Usage: $0  ADMIN_USERNAME ADMIN_PASSWORD WORKER_NAME WORKER_IP
 sudo sh azuredeploy.worker.sh kchiba $PW lustreclient1 10.N.N.N
@@ -26,7 +26,7 @@ sudo sh azuredeploy.worker.sh kchiba $PW lustreclient1 10.N.N.N
 # ここまでがAzure Templeteを使用して実行した設定になります
 ```
 
-5．Torqueの追加設定（テンプレートで設定されていない部分の設定）
+5．azuredeploy.worker.custom.shを実行しWorkerノードにTorqueを実行するための設定をします．ネットワークの設定もします．
 ```
 sudo sh azuredeploy.worker.custom.sh kchiba $PW lustreclient0 lustreclientN
 ssh-keyscan -H lustreclient0 > ~/.ssh/known_hosts
@@ -34,7 +34,8 @@ sshpass -p $PW ssh-copy-id lustreclient0
 # 全てのworkerノードで実行する．
 ```
 
-6．qsub実行時に投入できる各ノードの最大コア数の設定をする  
+6．qsub実行時に投入できる各ノードの最大コア数の設定をします  
+各ノードの最大コア数とnp=Nを一致させてください．
 ```
 $sudo vi /var/spool/torque/server_priv/nodes  
 lustreclient0  
@@ -46,26 +47,36 @@ lustreclientN np=16
 ```
 
 7. Torqueの再起動
-lustreclient0のpbs_monはkillしておく
-pbs_schedを再起動する.kill + sudo env "PATH=$PATH" pbs_sched
+lustreclient0のpbs_monは使用しないのでkillしておきましょう．
+```
+# pbs_serverの再起動
 sudo service pbs_server restart
+# pbs_schedを再起動する.
+kill $pid
 sudo env "PATH=$PATH" pbs_sched
+```
 
-7．マウントポイントの権限がないので変更する.
+7．マウントポイントの権限がないので変更します.
+```
 sudo 777 /mnt/scratch
+```
 
-8. コネクション数が足りなくなる
-/etc/ssh/sshd_config
-このなかの「MaxStartups」を設定しておくのがよいらしい.
-見たら、コメントアウトされてたので、「＃」マークを削除.
-リスタート
+8. コネクション数が足りなくなる場合は増やしておきましょう．
+```
+vi /etc/ssh/sshd_config
+# このなかの「MaxStartups」を設定しておくのがよいらしい.
+# 見たら、コメントアウトされてたので、「＃」マークを削除.
+# リスタート
 sudo service sshd restart
-
-9．テストシェルでqsubする.
+```
+9．テストシェルでqsubする.    
+全てのサーバが動いているかチェックします、array jobの数を調整して実行しましょう。
+```
+# 例8コアｘ4ノード=32並列で実行してます．
 qsub -t 1-32 -o /mnt/scratch -e /mnt/scratch qsub_test.sh (edited)
+```
 
-ここまででlustreとTorqueの設定完了.
--------------------------------
+## ここまででlustreとTorqueの設定完了.
 
 pbs drmaaのインストール(drmaa本体と、pbs用のライブラリの2点のインストールが必要)
 
