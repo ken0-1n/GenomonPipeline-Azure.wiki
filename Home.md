@@ -9,7 +9,8 @@ https://github.com/Azure/azure-quickstart-templates/tree/master/intel-lustre-cli
 
 3. azuredeploy.shを実行しTorqueをインストールします
 ```
-# azure-quickstart-templates-master/torque-cluster/azuredeploy.shを実行します
+# azure-quickstart-templates-master/torque-clusterに移動し
+# azuredeploy.shを実行します
 Usage: $0 MASTER_NAME MASTER_IP WORKER_NAME WORKER_IP_BASE WORKER_IP_START NUM_OF_VM ADMIN_USERNAME ADMIN_PASSWORD TEMPLATE_BASE
 sudo sh azuredeploy.sh lustreclient0 10.N.N.N lustreclient 10.N.N. N N kchiba $PW "https://raw.githubusercontent.com/Azure/azure-quickstart
 -templates/master/torque-cluster/"
@@ -78,26 +79,28 @@ qsub -t 1-32 -o /mnt/scratch -e /mnt/scratch qsub_test.sh (edited)
 
 ## ここまででlustreとTorqueの設定完了.
 
-pbs drmaaのインストール(drmaa本体と、pbs用のライブラリの2点のインストールが必要)
-
-・drmaa本体のインストール
-pipインストール(DRMMAもpipでインストールする.
+10. drmaa本体のインストール
+```
+# pipインストール(DRMMAもpipでインストールする.
 sudo yum install epel-release
 sudo yum install python-pip
 sudo pip install pip --upgrade
-DRMAAをインストールする (ローカルユーザでインストールしました）
+# DRMAAをインストールする (ローカルユーザでインストールしました）
 pip install --user
+```
 
-・pbs用のライブラリ設定
+11. pbs用のライブラリ設定
+```
 wget https://sourceforge.net/projects/pbspro-drmaa/files/pbs-drmaa/1.0/pbs-drmaa-1.0.19.tar.gz
 tar xzvf pbs-drmaa-1.0.19.tar.gz
 ./configure --prefix=/home/kchiba/install/pbs-drmaa && make
-設定をする
+# 設定をする
 mkdir  /mnt/scratch/.drmaa/
 chmod 777 /mnt/scratch/.drmaa/
+# .bashrcに記載する
 export DRMAA_LIBRARY_PATH=/home/kchiba/install/pbs-drmaa-1.0.19/pbs_drmaa/.libs/libdrmaa.so
 export PBS_DRMAA_CONF=/home/kchiba/install/pbs-drmaa-1.0.19/pbs_drmaa/pbs_drmaa.conf.example
-
+# 
 pbs_drmaa.confの内容
 #wait_thread: 1,
 pbs_home: "/var/spool/torque",
