@@ -8,11 +8,10 @@ https://github.com/Azure/azure-quickstart-templates/tree/master/intel-lustre-cli
 ※注意点：luster MSGのアドレスを間違えないように記入すること！  
 
 3. Torque クラスターのテンプレートに含まれているshellを使用して、Torqueをインストールする   
-テンプレートURL  
+使用したテンプレートURL
 https://github.com/Azure/azure-quickstart-templates/archive/master.zip
 ```
-azure-quickstart-templates-master/torque-cluster/  
-azuredeploy.sh のUsage
+# azure-quickstart-templates-master/torque-cluster/azuredeploy.sh のUsage
 Usage: $0 MASTER_NAME MASTER_IP WORKER_NAME WORKER_IP_BASE WORKER_IP_START NUM_OF_VM ADMIN_USERNAME ADMIN_PASSWORD TEMPLATE_BASE
 sudo sh azuredeploy.sh lustreclient0 10.N.N.N lustreclient 10.N.N. N N kchiba $PW "https://raw.githubusercontent.com/Azure/azure-quickstart
 -templates/master/torque-cluster/"
