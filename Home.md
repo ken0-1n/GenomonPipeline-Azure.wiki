@@ -202,24 +202,27 @@ scp /home/kchiba/.bashrc kchiba@lustreclient1:/home/kchiba
 ```
 
 QCの為のインストール
-sudo yum install cpan
-sudo yum install perl-Time-HiRes
-sudo cpan install Try::Tiny
-sudo cpan install autodie
-sudo cpan install IPC::System::Simple
-sudo cpan YAML
-sudo cpan install Module::Build
-sudo cpan install /Const::FAST/
-sudo cpan install Env
-sudo cpan install File::Which
-sudo yum install git
-sudo yum install ncurses-devel
-sudo yum install gd-devel
-sudo cpan LWP::UserAgent
-sudo cpan install Bio::Perl
-/mnt/scratch/genomon/tools/Bio-DB-HTS-2.4
-sudo perl INSTALL.pl
-sudo cpan install JSON
-
+```
+$sudo yum install cpan
+$sudo yum install perl-Time-HiRes
+$sudo cpan install Try::Tiny
+$sudo cpan install autodie
+$sudo cpan install IPC::System::Simple
+$sudo cpan YAML
+$sudo cpan install Module::Build
+$sudo cpan install /Const::FAST/
+$sudo cpan install Env
+$sudo cpan install File::Which
+$sudo yum install git
+$sudo yum install ncurses-devel
+$sudo yum install gd-devel
+$sudo cpan LWP::UserAgent
+$sudo cpan install Bio::Perl
+$cd /mnt/scratch/genomon/tools/Bio-DB-HTS-2.4
+$sudo perl INSTALL.pl
+$sudo cpan install JSON
+```
 実行時にはhtsllibのインストールが必要
-export LD_LIBRARY_PATH=/mnt/scratch/genomon/tools/htslib-1.3 (edited)
+```
+$export LD_LIBRARY_PATH=/mnt/scratch/genomon/tools/htslib-1.3 (edited)
+```
