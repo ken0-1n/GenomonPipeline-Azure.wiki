@@ -1,4 +1,4 @@
-## GenomonPipelineをAzureで動かす
+# GenomonPipelineをAzureで動かす
 
 1. テンプレートを使用して、lusterサーバを作成します  
 https://azure.microsoft.com/en-us/marketplace/partners/intel/lustre-cloud-edition-evaleval-lustre-2-7/
@@ -156,8 +156,7 @@ python setup.py install --home=/mnt/scratch/genomon/python2.7
 
 *STARのスレッド数が異なると、結果が微妙にことなるので注意です
 
--------------------------
-GenomonDNA設定
+###GenomonDNA設定
 
 scipy.specialのインストール
 pip install numpy --prefix=/mnt/scratch/genomon/python2.7
