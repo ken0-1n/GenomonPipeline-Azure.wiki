@@ -47,7 +47,7 @@ lustreclient3 np=16
 lustreclientN np=16  
 ```
 
-7. Torqueの再起動
+7．Torqueの再起動
 lustreclient0のpbs_monは使用しないのでkillしておきましょう．
 ```
 # pbs_serverの再起動
@@ -57,12 +57,12 @@ kill $pid
 sudo env "PATH=$PATH" pbs_sched
 ```
 
-7．マウントポイントの権限がないので変更します.
+8．マウントポイントの権限がないので変更します.
 ```
 sudo 777 /mnt/scratch
 ```
 
-8. コネクション数が足りなくなる場合は増やしておきましょう．
+9．コネクション数が足りなくなる場合は増やしておきましょう．
 ```
 vi /etc/ssh/sshd_config
 # このなかの「MaxStartups」を設定しておくのがよいらしい.
@@ -70,7 +70,7 @@ vi /etc/ssh/sshd_config
 # リスタート
 sudo service sshd restart
 ```
-9．テストシェルでqsubする.    
+10．テストシェルでqsubする.    
 全てのサーバが動いているかチェックします、array jobの数を調整して実行しましょう。
 ```
 # 例8コアｘ4ノード=32並列で実行してます．
@@ -79,7 +79,7 @@ qsub -t 1-32 -o /mnt/scratch -e /mnt/scratch qsub_test.sh (edited)
 
 ## ここまででlustreとTorqueの設定完了.
 
-10. drmaa本体のインストール
+11．drmaa本体のインストール
 ```
 # pipインストール(DRMMAもpipでインストールする.
 sudo yum install epel-release
@@ -89,7 +89,7 @@ sudo pip install pip --upgrade
 pip install --user
 ```
 
-11. pbs用のライブラリ設定
+12．pbs用のライブラリ設定
 ```
 wget https://sourceforge.net/projects/pbspro-drmaa/files/pbs-drmaa/1.0/pbs-drmaa-1.0.19.tar.gz
 tar xzvf pbs-drmaa-1.0.19.tar.gz
@@ -100,14 +100,17 @@ chmod 777 /mnt/scratch/.drmaa/
 # .bashrcに記載する
 export DRMAA_LIBRARY_PATH=/home/kchiba/install/pbs-drmaa-1.0.19/pbs_drmaa/.libs/libdrmaa.so
 export PBS_DRMAA_CONF=/home/kchiba/install/pbs-drmaa-1.0.19/pbs_drmaa/pbs_drmaa.conf.example
-# 
-pbs_drmaa.confの内容
+ 
+# pbs_drmaa.confの内容を変更する
 #wait_thread: 1,
 pbs_home: "/var/spool/torque",
 #pool_delay: 5,
 user_state_dir: "/mnt/scratch/.drmaa"
+```
 
-・queueの設定、デフォルトqueueだとwall timeが1時間なので、新しいqueueをつくった方が良い.
+13．queueを新しく作成する    
+デフォルトqueueだとwall timeが1時間なので、新しいqueueをつくった方が良い.
+```
 $ sudo /usr/local/bin/qmgr
 [sudo] password for kchiba:
 Max open servers: 9
@@ -118,11 +121,15 @@ Qmgr: set queue genomonq started = True
 Qmgr: set queue genomonq resources_max.ncpus = 16
 Qmgr: set server default_queue = genomonq
 Qmgr: set queue genomonq resources_default.walltime = 172800
+```
 
-・テストスクリプトを実行してみる.
-python drmaa_test.py (edited)
+14．テストスクリプトを実行してみる.
+```
+$ cd test
+$ python drmaa_test.py
+```
 
-GenomonRNA設定
+## ここからGenomonRNA設定
 
 ・Genomon2のインストール
 scp -r kchiba@genomon-client.japaneast.cloudapp.azure.com:/home/kchiba/tools/GenomonPipeline-2.3.0 .
