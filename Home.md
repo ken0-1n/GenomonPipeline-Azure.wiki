@@ -127,7 +127,7 @@ $ cd test
 $ python drmaa_test.py
 ```
 
-###ここからGenomonRNA設定
+###GenomonRNA設定
 
 ・Genomon2のインストール
 scp -r kchiba@genomon-client.japaneast.cloudapp.azure.com:/home/kchiba/tools/GenomonPipeline-2.3.0 .
